@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElectronBun Demo</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <p class="badge">Desktop demo</p>
+        <!-- <h1>ElectronBun</h1> -->
+        <p class="subtitle">
+          A tiny cross-platform desktop app powered by Electrobun — Bun runtime +
+          native webview.
+        </p>
+      </header>
+      <section class="grid">
+        <article class="card">
+          <h2>Electron</h2>
+          <p>
+            The classic desktop framework: Chromium + Node.js, huge ecosystem, great
+            for complex apps that need full browser compatibility.
+          </p>
+          <div class="links">
+            <!-- <a
+              class="doc-link electron"
+              href="https://www.electronjs.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Official website
+            </a> -->
+            <!-- <a
+              class="doc-link electron"
+              href="https://www.electronjs.org/docs/latest/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Documentation
+            </a> -->
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Electrobun</h2>
+          <!-- <p>
+            TypeScript-first desktop apps with Bun on the main process and the OS
+            native webview for rendering.
+          </p> -->
+          <div class="links">
+            <a
+              class="doc-link electrobun"
+              href="https://blackboard.sh/electrobun/docs/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Documentation
+            </a>
+            <a
+              class="doc-link electrobun"
+              href="https://github.com/blackboardsh/electrobun"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Get started locally</h2>
+        <ol>
+          <li>Install <a href="https://bun.sh" target="_blank" rel="noopener">Bun</a></li>
+          <li>Run <code>bun install</code> in this project</li>
+          <li>Run <code>bun start</code> to launch dev mode</li>
+        </ol>
+        <p class="hint">
+          Edit <code>src/bun/index.ts</code> for the main process and
+          <code>src/mainview/</code> for the UI.
+        </p>
+      </section>
+
+      <footer class="footer">
+      </footer>
+    </main>
+    <script type="module" src="index.js"></script>
+  </body>
+</html>

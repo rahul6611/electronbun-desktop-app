@@ -1,0 +1,21 @@
+{
+  "name": "music-app-desktop",
+  "version": "1.0.0",
+  "description": "Music App — Electrobun desktop application powered by Bun + native WebView2",
+  "type": "module",
+  "scripts": {
+    "start": "bun run scripts/dev.ts",
+    "dev": "bun run scripts/dev.ts",
+    "build:prep": "bun run scripts/build-prep.ts",
+    "build:post": "bun run scripts/build-post.ts",
+    "build": "bun run build:prep && electrobun build && bun run build:post"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.110.0",
+    "electrobun": "^1.18.1"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.8.3"
+  }
+}
