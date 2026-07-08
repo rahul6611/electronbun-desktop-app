@@ -335,6 +335,9 @@ export const rpcHandlers: any = {
     const isEdit = !!normalizedParams.item.id;
     const itemId = normalizedParams.item.id || crypto.randomUUID();
 
+    const session = db.queryOne<{ user_id: string }>("SELECT user_id FROM sessions LIMIT 1");
+    const activeUserId = session ? session.user_id : null;
+
     const payload = {
       id: itemId,
       item_type: normalizedParams.item.item_type,
@@ -344,7 +347,7 @@ export const rpcHandlers: any = {
       detail_table: JSON.stringify(normalizedParams.item.detail_table || []),
       source_item_id: normalizedParams.item.source_item_id || null,
       is_system_default: normalizedParams.item.is_system_default ? 1 : 0,
-      created_by: normalizedParams.item.created_by || null,
+      created_by: normalizedParams.item.created_by || activeUserId,
       music_sub_style_types: JSON.stringify(normalizedParams.item.music_sub_style_types || []),
       main_notation_id: normalizedParams.item.main_notation_id || null,
       created_at: normalizedParams.item.created_at || now,
@@ -432,6 +435,9 @@ export const rpcHandlers: any = {
     const isEdit = !!normalizedParams.upload.id;
     const uploadId = normalizedParams.upload.id || crypto.randomUUID();
 
+    const session = db.queryOne<{ user_id: string }>("SELECT user_id FROM sessions LIMIT 1");
+    const activeUserId = session ? session.user_id : null;
+
     const payload = {
       id: uploadId,
       music_item_id: normalizedParams.upload.music_item_id,
@@ -442,7 +448,7 @@ export const rpcHandlers: any = {
       youtube_id: normalizedParams.upload.youtube_id || null,
       file_name: normalizedParams.upload.file_name || null,
       file_size: normalizedParams.upload.file_size || null,
-      uploaded_by: normalizedParams.upload.uploaded_by || null,
+      uploaded_by: normalizedParams.upload.uploaded_by || activeUserId,
       uploaded_by_name: normalizedParams.upload.uploaded_by_name || null,
       likes_count: normalizedParams.upload.likes_count || 0,
       comments_count: normalizedParams.upload.comments_count || 0,
@@ -802,8 +808,11 @@ export const rpcHandlers: any = {
 
   saveExerciseCollection: async (params: { payload: any }) => {
     const now = new Date().toISOString();
-    const id = params.payload.id || crypto.randomUUID();
     const isEdit = !!params.payload.id;
+    const id = params.payload.id || crypto.randomUUID();
+
+    const session = db.queryOne<{ user_id: string }>("SELECT user_id FROM sessions LIMIT 1");
+    const activeUserId = session ? session.user_id : null;
 
     const row = {
       id,
@@ -822,7 +831,7 @@ export const rpcHandlers: any = {
       images: JSON.stringify(params.payload.images || []),
       hero_image: params.payload.hero_image || "",
       category: params.payload.category || "exercises",
-      created_by: params.payload.created_by || null,
+      created_by: params.payload.created_by || activeUserId,
       is_system_default: params.payload.is_system_default ? 1 : 0,
       edit_access_student_ids: JSON.stringify(params.payload.edit_access_student_ids || []),
       created_at: params.payload.created_at || now,
